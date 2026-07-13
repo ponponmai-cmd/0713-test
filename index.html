@@ -1,1 +1,227 @@
-hi
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026 年 8 月臺北、河內、曼谷、雅加達 19 天自由行與航班規劃">
+  <title>北往南，慢慢走｜2026 東南亞 19 日</title>
+  <style>
+    :root {
+      --ink: #15251f;
+      --muted: #5f6f68;
+      --paper: #f7f4ed;
+      --card: #fffdf8;
+      --line: #d9ded7;
+      --leaf: #2f6b50;
+      --sun: #f2b84b;
+      --coral: #d96b4c;
+      --sky: #e2f0ed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Noto Sans TC", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { padding: 22px 0; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+    .tag { color: var(--leaf); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .hero {
+      min-height: 500px; padding: 66px 0 48px; overflow: hidden;
+      background: radial-gradient(circle at 80% 20%, #f9d782 0 10%, transparent 10.4%),
+        radial-gradient(circle at 75% 32%, #e8b563 0 3%, transparent 3.4%),
+        linear-gradient(135deg, #d7ebe5, #eef4e8 55%, #f9e5b6);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 52px; align-items: end; }
+    h1, h2, h3 { line-height: 1.1; margin: 0; }
+    h1 { font: 700 clamp(3rem, 7vw, 6.1rem)/.96 Georgia, serif; letter-spacing: -.06em; max-width: 720px; }
+    .lede { max-width: 610px; margin: 24px 0 0; font-size: 1.1rem; color: #38554a; }
+    .route {
+      position: relative; padding: 32px; border: 1px solid rgba(47,107,80,.25);
+      border-radius: 24px; background: rgba(255,253,248,.7); backdrop-filter: blur(4px);
+    }
+    .route::before { content: ""; position: absolute; border-left: 2px dashed var(--coral); height: 55%; left: 45px; top: 72px; }
+    .route-stop { position: relative; display: flex; align-items: center; gap: 15px; margin: 17px 0; font-weight: 700; }
+    .pin { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 50%; background: var(--leaf); color: white; font-size: .78rem; }
+    .route-stop:last-child .pin { background: var(--coral); }
+    section { padding: 82px 0; }
+    .eyebrow { margin: 0 0 12px; color: var(--coral); font-weight: 800; font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { font: 700 clamp(2rem, 4vw, 3.3rem)/1 Georgia, serif; letter-spacing: -.04em; }
+    .sub { color: var(--muted); max-width: 680px; margin: 15px 0 0; }
+    .flights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+    .flight {
+      display: flex; flex-direction: column; min-height: 270px; padding: 22px;
+      border: 1px solid var(--line); border-radius: 18px; background: var(--card);
+    }
+    .flight .date { color: var(--leaf); font-weight: 800; font-size: .86rem; }
+    .airport { margin: 20px 0 8px; font: 700 1.85rem/1 Georgia, serif; letter-spacing: -.04em; }
+    .airline { margin: 0; color: var(--muted); font-size: .92rem; }
+    .flight dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: auto 0 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; }
+    dd { margin: 2px 0 0; font-weight: 800; }
+    .price { color: var(--coral); font: 700 1.18rem Georgia, serif; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 42px; padding: 0 14px;
+      border-radius: 9px; background: var(--leaf); color: white; text-decoration: none; font-weight: 700; font-size: .88rem;
+    }
+    .flight .button { margin-top: 15px; }
+    .notice { margin-top: 19px; padding: 16px 18px; border-left: 4px solid var(--sun); background: #fff7dd; color: #62522d; font-size: .92rem; }
+    .itinerary { background: var(--ink); color: #f6f4ec; }
+    .itinerary .eyebrow { color: var(--sun); }
+    .itinerary .sub { color: #bfc9c2; }
+    .days { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 35px; }
+    .day { display: grid; grid-template-columns: 72px 1fr; gap: 15px; padding: 19px; border: 1px solid #375247; border-radius: 14px; }
+    .day-number { color: var(--sun); font: 700 1.7rem/1 Georgia, serif; }
+    .day h3 { margin: 2px 0 6px; font: 700 1.1rem Georgia, serif; }
+    .day p { margin: 0; color: #c8d0ca; font-size: .91rem; }
+    .city { grid-column: 1 / -1; margin: 19px 0 0; color: #8eb9a4; font-size: .77rem; font-weight: 800; letter-spacing: .12em; }
+    .tips-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; margin-top: 34px; }
+    .tip-box { padding: 27px; border-radius: 18px; background: var(--sky); }
+    .tip-box h3 { font: 700 1.45rem Georgia, serif; }
+    .tip-box ul { margin: 13px 0 0; padding-left: 20px; }
+    .tip-box li { margin: 8px 0; }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
+    @media (max-width: 840px) {
+      .hero-grid, .tips-grid { grid-template-columns: 1fr; }
+      .flights { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .hero { padding-top: 38px; }
+      .flights, .days { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .route { padding: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a class="brand" href="#">北往南，慢慢走</a>
+      <span class="tag">2026 · 08.01—08.19</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Taipei · Hanoi · Bangkok · Java</p>
+          <h1>一條不折返的<br>東南亞夏日路線。</h1>
+          <p class="lede">19 天，從臺北向西南走進河內、曼谷與爪哇。四段國際航班皆優先選擇直飛，讓時間留給街邊咖啡、夜市與火車窗外的火山。</p>
+        </div>
+        <aside class="route" aria-label="行程路線">
+          <div class="route-stop"><span class="pin">01</span>臺北 TPE <small>8/01</small></div>
+          <div class="route-stop"><span class="pin">02</span>河內 HAN <small>8/01—8/06</small></div>
+          <div class="route-stop"><span class="pin">03</span>曼谷 BKK / DMK <small>8/06—8/12</small></div>
+          <div class="route-stop"><span class="pin">04</span>雅加達與爪哇 <small>8/12—8/19</small></div>
+          <div class="route-stop"><span class="pin">05</span>回到臺北 TPE <small>8/19</small></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="flights">
+      <p class="eyebrow">Flight plan</p>
+      <h2>航班：直飛優先，票價透明。</h2>
+      <p class="sub">以下是以 Google Flights 路線頁與公開航班資料交叉核對的「最低參考價／可用直飛時刻」。票價為單人經濟艙未含可選加購，會隨庫存變動；點擊按鈕後請在 Google Flights 以相同日期確認並依價格排序。</p>
+      <div class="flights">
+        <article class="flight">
+          <span class="date">週六 · 8 月 1 日</span>
+          <h3 class="airport">TPE → HAN</h3>
+          <p class="airline">VietJet Air · 直飛</p>
+          <dl><div><dt>出發 / 抵達</dt><dd>19:00 → 20:55</dd></div><div><dt>飛行時間</dt><dd>約 3 小時 08 分</dd></div></dl>
+          <span class="price">US$95 起</span>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20HAN%20on%202026-08-01" target="_blank" rel="noopener">在 Google Flights 確認</a>
+        </article>
+        <article class="flight">
+          <span class="date">週四 · 8 月 6 日</span>
+          <h3 class="airport">HAN → BKK</h3>
+          <p class="airline">VietJet Air · 直飛</p>
+          <dl><div><dt>出發 / 抵達</dt><dd>09:55 → 11:50</dd></div><div><dt>飛行時間</dt><dd>約 1 小時 55 分</dd></div></dl>
+          <span class="price">US$71 起</span>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20HAN%20to%20BKK%20on%202026-08-06" target="_blank" rel="noopener">在 Google Flights 確認</a>
+        </article>
+        <article class="flight">
+          <span class="date">週三 · 8 月 12 日</span>
+          <h3 class="airport">DMK → CGK</h3>
+          <p class="airline">Thai Lion Air SL118 · 直飛</p>
+          <dl><div><dt>出發 / 抵達</dt><dd>16:00 → 19:30</dd></div><div><dt>飛行時間</dt><dd>3 小時 30 分</dd></div></dl>
+          <span class="price">US$138 起</span>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20DMK%20to%20CGK%20on%202026-08-12" target="_blank" rel="noopener">在 Google Flights 確認</a>
+        </article>
+        <article class="flight">
+          <span class="date">週三 · 8 月 19 日</span>
+          <h3 class="airport">CGK → TPE</h3>
+          <p class="airline">STARLUX JX762 · 直飛</p>
+          <dl><div><dt>出發 / 抵達</dt><dd>12:15 → 18:55</dd></div><div><dt>飛行時間</dt><dd>5 小時 40 分</dd></div></dl>
+          <span class="price">US$130 起</span>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20CGK%20to%20TPE%20on%202026-08-19" target="_blank" rel="noopener">在 Google Flights 確認</a>
+        </article>
+      </div>
+      <p class="notice"><strong>預估機票合計：US$434 起（約 NT$14,200）。</strong> 此為四段最低公開參考價的加總，不是已鎖定的套票價格。四段均規劃直飛，所以沒有超過 6 小時的轉機；曼谷的 BKK 與 DMK 是不同機場，但分別在 8/06 抵達、8/12 出發，無同日轉場問題。</p>
+    </section>
+
+    <section class="itinerary">
+      <div class="wrap">
+        <p class="eyebrow">Day by day</p>
+        <h2>19 天行程，不把每一天塞滿。</h2>
+        <p class="sub">把抵達日留白、把長距離移動放在白天，並把爪哇段設計為火車移動，不需要額外國內航班。</p>
+        <div class="days">
+          <p class="city">河內 · 8/01—8/06</p>
+          <article class="day"><div class="day-number">01</div><div><h3>抵達河內</h3><p>晚間抵達後入住老城區；只安排一碗熱河粉與早睡。</p></div></article>
+          <article class="day"><div class="day-number">02</div><div><h3>老城與還劍湖</h3><p>早晨咖啡、還劍湖、聖若瑟主教座堂，傍晚逛老城夜市。</p></div></article>
+          <article class="day"><div class="day-number">03</div><div><h3>寧平一日</h3><p>長安／三谷水上行程與臥龍山。選小團或包車，晚上回河內。</p></div></article>
+          <article class="day"><div class="day-number">04</div><div><h3>下龍灣日遊</h3><p>偏好放鬆可改成下龍灣日遊；不想趕路則留在河內看博物館。</p></div></article>
+          <article class="day"><div class="day-number">05</div><div><h3>慢逛與備行李</h3><p>文廟、火車街附近咖啡與最後採買；晚上不排太晚。</p></div></article>
+          <p class="city">曼谷 · 8/06—8/12</p>
+          <article class="day"><div class="day-number">06</div><div><h3>飛往曼谷</h3><p>中午抵達 BKK，下午入住河岸或 Ari 區；傍晚按摩與夜市。</p></div></article>
+          <article class="day"><div class="day-number">07</div><div><h3>舊城寺院</h3><p>大皇宮、臥佛寺、鄭王廟；用渡船串起行程，避開正午日曬。</p></div></article>
+          <article class="day"><div class="day-number">08</div><div><h3>市場與唐人街</h3><p>早上選安帕瓦或洽圖洽，晚上把胃留給耀華力路。</p></div></article>
+          <article class="day"><div class="day-number">09</div><div><h3>曼谷留白日</h3><p>咖啡店、商場、泰式料理課或按摩；替雨天保留彈性。</p></div></article>
+          <article class="day"><div class="day-number">10</div><div><h3>大城一日</h3><p>火車或包車往返大城古城；若不想移動，改逛 Talat Noi。</p></div></article>
+          <article class="day"><div class="day-number">11</div><div><h3>最後一晚曼谷</h3><p>收尾採買、確認隔日赴 DMK 的車程與登機行李重量。</p></div></article>
+          <p class="city">雅加達 → 萬隆 → 日惹 · 8/12—8/19</p>
+          <article class="day"><div class="day-number">12</div><div><h3>飛往雅加達</h3><p>下午由 DMK 直飛 CGK，晚上住市中心或機場快線方便的位置。</p></div></article>
+          <article class="day"><div class="day-number">13</div><div><h3>雅加達老城</h3><p>Kota Tua、Sunda Kelapa 舊港與 Glodok；避開尖峰塞車。</p></div></article>
+          <article class="day"><div class="day-number">14</div><div><h3>高速鐵路到萬隆</h3><p>Whoosh 前往萬隆（另計交通），下午 Braga 街與城市散步。</p></div></article>
+          <article class="day"><div class="day-number">15</div><div><h3>萬隆高地</h3><p>茶園或火山景觀選一處；晚上搭火車往日惹或隔日早發。</p></div></article>
+          <article class="day"><div class="day-number">16</div><div><h3>抵達日惹</h3><p>日惹王宮、Taman Sari 與 Malioboro；長程火車日不再排景點。</p></div></article>
+          <article class="day"><div class="day-number">17</div><div><h3>婆羅浮屠日出</h3><p>早起看婆羅浮屠；午後休息，傍晚逛日惹市區。</p></div></article>
+          <article class="day"><div class="day-number">18</div><div><h3>火車回雅加達</h3><p>日惹至雅加達約 7–8 小時，建議住 CGK 附近，為隔日直飛留足餘裕。</p></div></article>
+          <article class="day"><div class="day-number">19</div><div><h3>回到臺北</h3><p>12:15 自 CGK 起飛，18:55 抵達桃園；保留早上前往機場的時間。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="eyebrow">Before you book</p>
+      <h2>兩個必要提醒。</h2>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <h3>訂票順序</h3>
+          <ul>
+            <li>先鎖定四段國際票；其中 TPE→HAN 與 CGK→TPE 的價格最容易影響總預算。</li>
+            <li>廉航基本票通常不含托運行李、選位與餐點；比較時請把行李費加回。</li>
+            <li>8/12 的 DMK→CGK 建議至少提前 2.5 小時到廊曼機場。</li>
+          </ul>
+        </div>
+        <div class="tip-box">
+          <h3>爪哇段的彈性</h3>
+          <ul>
+            <li>萬隆與日惹可依火車票調整順序；先確認 Kereta Api Indonesia 的班次。</li>
+            <li>若不想日惹→雅加達的長程火車，可將 8/18 改為國內航班，但不會是本行程的最低碳／最低飛行方案。</li>
+            <li>入境、簽證與護照效期須依持照國與當日規定自行確認。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    行程建立於 2026/07/13 · 航班與票價為規劃參考，結帳前請以 Google Flights 與航空公司頁面的即時結果為準。
+  </footer>
+</body>
+</html>
