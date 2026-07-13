@@ -63,6 +63,12 @@
     dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; }
     dd { margin: 2px 0 0; font-weight: 800; }
     .price { color: var(--coral); font: 700 1.18rem Georgia, serif; }
+    .choices { display: grid; gap: 10px; margin: 15px 0 4px; }
+    .choice { padding: 10px; border-radius: 10px; background: #f3f5ef; font-size: .82rem; }
+    .choice strong { display: block; margin-bottom: 3px; }
+    .choice .from { color: var(--coral); font-weight: 800; }
+    .badge { display: inline-block; margin-left: 5px; padding: 2px 6px; border-radius: 999px; background: #dcece4; color: var(--leaf); font-size: .68rem; font-weight: 800; }
+    .badge.warn { background: #fae3d9; color: #a24831; }
     .button {
       display: inline-flex; justify-content: center; align-items: center; min-height: 42px; padding: 0 14px;
       border-radius: 9px; background: var(--leaf); color: white; text-decoration: none; font-weight: 700; font-size: .88rem;
@@ -90,19 +96,25 @@
     .info-card strong { color: var(--leaf); }
     .info-card a { color: var(--leaf); font-weight: 700; }
     .food-card { border-top: 5px solid var(--coral); }
+    .food-card img { width: 100%; height: 142px; object-fit: cover; border-radius: 11px; margin-bottom: 14px; }
     .food-card p { margin: 5px 0 13px; color: var(--muted); font-size: .88rem; }
     .food-card ol { margin: 0; padding-left: 21px; }
     .food-card li { margin: 8px 0; }
+    .food-card a { color: var(--ink); text-decoration-color: var(--coral); text-underline-offset: 3px; }
+    .scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
+    .score { padding: 18px; border-radius: 15px; background: #eaf1e9; }
+    .score strong { display: block; color: var(--leaf); font: 700 2rem Georgia, serif; }
+    .score span { font-size: .86rem; }
     .compact { margin-top: 42px; }
     footer { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
     @media (max-width: 840px) {
       .hero-grid, .tips-grid { grid-template-columns: 1fr; }
-      .flights, .info-grid, .food-grid { grid-template-columns: 1fr 1fr; }
+      .flights, .info-grid, .food-grid, .scores { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 28px, 1120px); }
       .hero { padding-top: 38px; }
-      .flights, .days, .info-grid, .food-grid { grid-template-columns: 1fr; }
+      .flights, .days, .info-grid, .food-grid, .scores { grid-template-columns: 1fr; }
       section { padding: 58px 0; }
       .route { padding: 23px; }
     }
@@ -142,37 +154,45 @@
         <article class="flight">
           <span class="date">週六 · 8 月 1 日</span>
           <h3 class="airport">TPE → HAN</h3>
-          <p class="airline">VietJet Air · 直飛</p>
-          <dl><div><dt>出發 / 抵達</dt><dd>19:00 → 20:55</dd></div><div><dt>飛行時間</dt><dd>約 3 小時 08 分</dd></div></dl>
-          <span class="price">US$95 起</span>
+          <p class="airline">兩個直飛選擇 · 無紅眼</p>
+          <div class="choices">
+            <div class="choice"><strong>VietJet VJ941 <span class="badge">省錢優先</span></strong>12:10 → 14:20 · 3 小時 10 分<br><span class="from">US$95 起*</span></div>
+            <div class="choice"><strong>長榮 BR397 <span class="badge">舒適優先</span></strong>09:00 → 11:05 · 3 小時 05 分<br><span class="from">US$116 起*</span></div>
+          </div>
           <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20HAN%20on%202026-08-01" target="_blank" rel="noopener">在 Google Flights 確認</a>
         </article>
         <article class="flight">
           <span class="date">週四 · 8 月 6 日</span>
           <h3 class="airport">HAN → BKK</h3>
-          <p class="airline">VietJet Air · 直飛</p>
-          <dl><div><dt>出發 / 抵達</dt><dd>09:55 → 11:50</dd></div><div><dt>飛行時間</dt><dd>約 1 小時 55 分</dd></div></dl>
-          <span class="price">US$71 起</span>
+          <p class="airline">兩個直飛選擇 · 無紅眼</p>
+          <div class="choices">
+            <div class="choice"><strong>VietJet VJ901 <span class="badge">早到曼谷</span></strong>11:10 → 13:00 · 1 小時 50 分<br><span class="from">US$71 起*</span></div>
+            <div class="choice"><strong>VietJet VJ903 <span class="badge">睡飽出發</span></strong>15:45 → 17:45 · 2 小時<br><span class="from">US$73 起*</span></div>
+          </div>
           <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20HAN%20to%20BKK%20on%202026-08-06" target="_blank" rel="noopener">在 Google Flights 確認</a>
         </article>
         <article class="flight">
           <span class="date">週三 · 8 月 12 日</span>
-          <h3 class="airport">DMK → CGK</h3>
-          <p class="airline">Thai Lion Air SL118 · 直飛</p>
-          <dl><div><dt>出發 / 抵達</dt><dd>16:00 → 19:30</dd></div><div><dt>飛行時間</dt><dd>3 小時 30 分</dd></div></dl>
-          <span class="price">US$138 起</span>
-          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20DMK%20to%20CGK%20on%202026-08-12" target="_blank" rel="noopener">在 Google Flights 確認</a>
+          <h3 class="airport">BKK / DMK → CGK</h3>
+          <p class="airline">兩個直飛選擇 · 避開凌晨</p>
+          <div class="choices">
+            <div class="choice"><strong>泰航 TG435（BKK）<span class="badge">最穩妥</span></strong>14:20 → 17:55 · 3 小時 35 分<br><span class="from">約 US$200 起*</span></div>
+            <div class="choice"><strong>Thai Lion SL118（DMK）<span class="badge warn">較省錢，需確認</span></strong>16:00 → 19:30 · 3 小時 30 分<br><span class="from">約 US$138–162*</span></div>
+          </div>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20Bangkok%20to%20CGK%20on%202026-08-12" target="_blank" rel="noopener">在 Google Flights 確認</a>
         </article>
         <article class="flight">
           <span class="date">週三 · 8 月 19 日</span>
           <h3 class="airport">CGK → TPE</h3>
-          <p class="airline">STARLUX JX762 · 直飛</p>
-          <dl><div><dt>出發 / 抵達</dt><dd>12:15 → 18:55</dd></div><div><dt>飛行時間</dt><dd>5 小時 40 分</dd></div></dl>
-          <span class="price">US$130 起</span>
+          <p class="airline">兩個直飛選擇 · 無紅眼</p>
+          <div class="choices">
+            <div class="choice"><strong>星宇 JX762 <span class="badge">較早抵臺</span></strong>12:15 → 18:55 · 5 小時 40 分<br><span class="from">約 US$130 起*</span></div>
+            <div class="choice"><strong>長榮 BR238 <span class="badge">每日班</span></strong>14:30 → 20:55 · 5 小時 25 分<br><span class="from">約 US$155 起*</span></div>
+          </div>
           <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20CGK%20to%20TPE%20on%202026-08-19" target="_blank" rel="noopener">在 Google Flights 確認</a>
         </article>
       </div>
-      <p class="notice"><strong>預估機票合計：US$434 起（約 NT$14,200）。</strong> 此為四段最低公開參考價的加總，不是已鎖定的套票價格。四段均規劃直飛，所以沒有超過 6 小時的轉機；曼谷的 BKK 與 DMK 是不同機場，但分別在 8/06 抵達、8/12 出發，無同日轉場問題。</p>
+      <p class="notice"><strong>我的建議：</strong>選 VJ941 → VJ901 → TG435 → JX762，可完全避開紅眼；若預算第一，第三段改 SL118 最省，但近期公開航班紀錄有取消紀錄，付款前務必在 Google Flights 與航空公司官網再次確認。<br><br><strong>*價格說明：</strong>為 2026/07/13 查到的單程公開參考／路線起價，不是保留價；廉航行李、選位與付款手續費可能另計。</p>
     </section>
 
     <section class="wrap">
@@ -241,60 +261,93 @@
       <div class="food-grid">
         <article class="food-card">
           <h3>河內｜老城區為主</h3>
+          <img src="https://source.unsplash.com/800x500/?vietnamese-pho,food" alt="越南河粉示意圖" loading="lazy">
           <p>配合還劍湖、老城與文廟日。</p>
           <ol>
-            <li><strong>Phở Gia Truyền Bát Đàn</strong>｜牛肉河粉</li>
-            <li><strong>Bún Chả Hương Liên</strong>｜烤肉米線</li>
-            <li><strong>Bánh Mì 25</strong>｜法國麵包</li>
-            <li><strong>Chả Cá Thăng Long</strong>｜薑黃魚鍋</li>
-            <li><strong>Cà Phê Giảng</strong>｜蛋咖啡</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pho+Gia+Truyen+Bat+Dan+Hanoi" target="_blank" rel="noopener"><strong>Phở Gia Truyền Bát Đàn</strong></a>｜牛肉河粉</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bun+Cha+Huong+Lien+Hanoi" target="_blank" rel="noopener"><strong>Bún Chả Hương Liên</strong></a>｜烤肉米線</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Banh+Mi+25+Hanoi" target="_blank" rel="noopener"><strong>Bánh Mì 25</strong></a>｜法國麵包</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cha+Ca+Thang+Long+Hanoi" target="_blank" rel="noopener"><strong>Chả Cá Thăng Long</strong></a>｜薑黃魚鍋</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Giang+Hanoi" target="_blank" rel="noopener"><strong>Cà Phê Giảng</strong></a>｜蛋咖啡</li>
           </ol>
         </article>
         <article class="food-card">
           <h3>曼谷｜舊城＋耀華力</h3>
+          <img src="https://source.unsplash.com/800x500/?pad-thai,thailand-food" alt="泰式炒河粉示意圖" loading="lazy">
           <p>寺院日吃舊城，唐人街日集中吃耀華力。</p>
           <ol>
-            <li><strong>Thip Samai</strong>｜蛋包炒河粉</li>
-            <li><strong>Krua Apsorn</strong>｜泰式家常菜、蟹肉蛋</li>
-            <li><strong>Jay Fai</strong>｜蟹肉蛋捲（需早到或預約）</li>
-            <li><strong>Nai Ek Roll Noodles</strong>｜胡椒捲粉湯</li>
-            <li><strong>Lim Lao Ngow</strong>｜魚丸麵</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Thip+Samai+Bangkok" target="_blank" rel="noopener"><strong>Thip Samai</strong></a>｜蛋包炒河粉</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Krua+Apsorn+Bangkok" target="_blank" rel="noopener"><strong>Krua Apsorn</strong></a>｜泰式家常菜、蟹肉蛋</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Jay+Fai+Bangkok" target="_blank" rel="noopener"><strong>Jay Fai</strong></a>｜蟹肉蛋捲（需早到或預約）</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Nai+Ek+Roll+Noodles+Bangkok" target="_blank" rel="noopener"><strong>Nai Ek Roll Noodles</strong></a>｜胡椒捲粉湯</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Lim+Lao+Ngow+Bangkok" target="_blank" rel="noopener"><strong>Lim Lao Ngow</strong></a>｜魚丸麵</li>
           </ol>
         </article>
         <article class="food-card">
           <h3>雅加達｜Menteng＋老城</h3>
+          <img src="https://source.unsplash.com/800x500/?nasi-goreng,indonesian-food" alt="印尼炒飯示意圖" loading="lazy">
           <p>避開塞車：同區吃完再移動。</p>
           <ol>
-            <li><strong>Nasi Goreng Kambing Kebon Sirih</strong>｜羊肉炒飯</li>
-            <li><strong>Gado-Gado Bonbin</strong>｜花生醬沙拉</li>
-            <li><strong>Bakmi Gang Kelinci</strong>｜印尼麵</li>
-            <li><strong>Kwetiau Sapi 78</strong>｜牛肉粿條</li>
-            <li><strong>Sate Khas Senayan</strong>｜沙嗲串燒</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Nasi+Goreng+Kambing+Kebon+Sirih+Jakarta" target="_blank" rel="noopener"><strong>Nasi Goreng Kambing Kebon Sirih</strong></a>｜羊肉炒飯</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Gado-Gado+Bonbin+Jakarta" target="_blank" rel="noopener"><strong>Gado-Gado Bonbin</strong></a>｜花生醬沙拉</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bakmi+Gang+Kelinci+Jakarta" target="_blank" rel="noopener"><strong>Bakmi Gang Kelinci</strong></a>｜印尼麵</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kwetiau+Sapi+78+Jakarta" target="_blank" rel="noopener"><strong>Kwetiau Sapi 78</strong></a>｜牛肉粿條</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Khas+Senayan+Jakarta" target="_blank" rel="noopener"><strong>Sate Khas Senayan</strong></a>｜沙嗲串燒</li>
           </ol>
         </article>
         <article class="food-card">
           <h3>萬隆｜Braga 周邊</h3>
+          <img src="https://source.unsplash.com/800x500/?indonesian-street-food" alt="印尼街頭小吃示意圖" loading="lazy">
           <p>與抵達日、Braga 街散步同一天最順。</p>
           <ol>
-            <li><strong>Batagor Kingsley</strong>｜炸魚丸豆腐</li>
-            <li><strong>Mie Rica Kejaksaan</strong>｜辣味雞肉麵</li>
-            <li><strong>Sate Hadori</strong>｜羊肉沙嗲</li>
-            <li><strong>Cuanki Serayu</strong>｜萬隆魚丸湯</li>
-            <li><strong>Warung Nasi Ibu Imas</strong>｜巽他家常菜</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Batagor+Kingsley+Bandung" target="_blank" rel="noopener"><strong>Batagor Kingsley</strong></a>｜炸魚丸豆腐</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mie+Rica+Kejaksaan+Bandung" target="_blank" rel="noopener"><strong>Mie Rica Kejaksaan</strong></a>｜辣味雞肉麵</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Hadori+Bandung" target="_blank" rel="noopener"><strong>Sate Hadori</strong></a>｜羊肉沙嗲</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cuanki+Serayu+Bandung" target="_blank" rel="noopener"><strong>Cuanki Serayu</strong></a>｜萬隆魚丸湯</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Warung+Nasi+Ibu+Imas+Bandung" target="_blank" rel="noopener"><strong>Warung Nasi Ibu Imas</strong></a>｜巽他家常菜</li>
           </ol>
         </article>
         <article class="food-card">
           <h3>日惹｜王宮＋Malioboro</h3>
+          <img src="https://source.unsplash.com/800x500/?javanese-food,indonesia" alt="爪哇料理示意圖" loading="lazy">
           <p>配合王宮與婆羅浮屠日的晚餐安排。</p>
           <ol>
-            <li><strong>Gudeg Yu Djum</strong>｜日惹甜燉嫩菠蘿蜜</li>
-            <li><strong>Sate Klathak Pak Pong</strong>｜鹽烤羊肉串</li>
-            <li><strong>Bakmi Jawa Mbah Gito</strong>｜爪哇炒麵</li>
-            <li><strong>Oseng-Oseng Mercon Bu Narti</strong>｜辣炒牛肉</li>
-            <li><strong>Kopi Klotok</strong>｜鄉村早餐與咖啡</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Gudeg+Yu+Djum+Yogyakarta" target="_blank" rel="noopener"><strong>Gudeg Yu Djum</strong></a>｜日惹甜燉嫩菠蘿蜜</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Klathak+Pak+Pong+Yogyakarta" target="_blank" rel="noopener"><strong>Sate Klathak Pak Pong</strong></a>｜鹽烤羊肉串</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bakmi+Jawa+Mbah+Gito+Yogyakarta" target="_blank" rel="noopener"><strong>Bakmi Jawa Mbah Gito</strong></a>｜爪哇炒麵</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Oseng-Oseng+Mercon+Bu+Narti+Yogyakarta" target="_blank" rel="noopener"><strong>Oseng-Oseng Mercon Bu Narti</strong></a>｜辣炒牛肉</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kopi+Klotok+Yogyakarta" target="_blank" rel="noopener"><strong>Kopi Klotok</strong></a>｜鄉村早餐與咖啡</li>
           </ol>
         </article>
       </div>
+    </section>
+
+    <section class="wrap">
+      <p class="eyebrow">Money & safety</p>
+      <h2>現金要帶，但不必全程用現金。</h2>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <h3>換匯與刷卡策略</h3>
+          <ul>
+            <li><strong>越南（VND）：</strong>最需要現金。路邊小吃、傳統市場與小店多偏好現金；飯店、連鎖店與較好的餐廳可刷 Visa／Mastercard。抵達先換或 ATM 提領約 2–3 天的現金。</li>
+            <li><strong>泰國（THB）：</strong>現金與刷卡並用。商場、飯店、連鎖餐廳可刷卡，但夜市、小店與部分 Grab 付款仍建議備現金。外卡 ATM 常收約 THB 220 手續費，宜單次多提一點。</li>
+            <li><strong>印尼（IDR）：</strong>雅加達、萬隆、日惹的飯店／商場可刷卡；叫車、街邊餐飲與小店仍應備現金。國際旅客通常不能直接使用 QRIS，Grab／Gojek 可先嘗試綁海外卡。</li>
+            <li><strong>實用做法：</strong>帶兩張不同發卡行的 Visa／Mastercard 加少量美金或台幣備用；ATM 螢幕若問是否以台幣結算，選擇<strong>當地幣別</strong>，避免動態貨幣轉換匯率。</li>
+          </ul>
+        </div>
+        <div class="tip-box">
+          <h3>安全分數：日常旅遊觀感</h3>
+          <p>這不是官方犯罪率，也不是保證；以白天活動、交通、夜間步行、常見詐騙與旅客求助便利性綜合評估。正常注意隨身物品與叫車核對車牌即可。</p>
+          <div class="scores">
+            <div class="score"><strong>7.0</strong><span>河內<br>過馬路與機車最需注意</span></div>
+            <div class="score"><strong>7.5</strong><span>曼谷<br>交通、觀光詐騙與夜生活區</span></div>
+            <div class="score"><strong>6.5</strong><span>雅加達<br>塞車、扒竊與晚間移動</span></div>
+            <div class="score"><strong>7.0</strong><span>萬隆<br>交通與山區天候</span></div>
+            <div class="score"><strong>7.5</strong><span>日惹<br>相對悠閒，仍防觀光區扒竊</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="notice"><strong>安全底線：</strong>深夜不要獨自走偏僻巷弄；叫車只接受 App 內顯示的車牌與司機；護照與主卡分開放；遇到 ATM 附近主動搭訕或要求換鈔，直接離開。印尼與泰國遇雨、下班尖峰時，路上時間與車資都會上升。</p>
     </section>
 
     <section class="wrap">
