@@ -1,1 +1,470 @@
-hi
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026 年 8 月臺北、河內、曼谷、雅加達 19 天自由行與航班規劃">
+  <title>北往南，慢慢走｜2026 東南亞 19 日</title>
+  <style>
+    :root {
+      --ink: #15251f;
+      --muted: #5f6f68;
+      --paper: #f7f4ed;
+      --card: #fffdf8;
+      --line: #d9ded7;
+      --leaf: #2f6b50;
+      --sun: #f2b84b;
+      --coral: #d96b4c;
+      --sky: #e2f0ed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Noto Sans TC", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { padding: 22px 0; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+    .tag { color: var(--leaf); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .hero {
+      min-height: 500px; padding: 66px 0 48px; overflow: hidden;
+      background: radial-gradient(circle at 80% 20%, #f9d782 0 10%, transparent 10.4%),
+        radial-gradient(circle at 75% 32%, #e8b563 0 3%, transparent 3.4%),
+        linear-gradient(135deg, #d7ebe5, #eef4e8 55%, #f9e5b6);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 52px; align-items: end; }
+    h1, h2, h3 { line-height: 1.1; margin: 0; }
+    h1 { font: 700 clamp(3rem, 7vw, 6.1rem)/.96 Georgia, serif; letter-spacing: -.06em; max-width: 720px; }
+    .lede { max-width: 610px; margin: 24px 0 0; font-size: 1.1rem; color: #38554a; }
+    .route {
+      position: relative; padding: 32px; border: 1px solid rgba(47,107,80,.25);
+      border-radius: 24px; background: rgba(255,253,248,.7); backdrop-filter: blur(4px);
+    }
+    .route::before { content: ""; position: absolute; border-left: 2px dashed var(--coral); height: 55%; left: 45px; top: 72px; }
+    .route-stop { position: relative; display: flex; align-items: center; gap: 15px; margin: 17px 0; font-weight: 700; }
+    .pin { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 50%; background: var(--leaf); color: white; font-size: .78rem; }
+    .route-stop:last-child .pin { background: var(--coral); }
+    section { padding: 82px 0; }
+    .eyebrow { margin: 0 0 12px; color: var(--coral); font-weight: 800; font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { font: 700 clamp(2rem, 4vw, 3.3rem)/1 Georgia, serif; letter-spacing: -.04em; }
+    .sub { color: var(--muted); max-width: 680px; margin: 15px 0 0; }
+    .flights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+    .flight {
+      display: flex; flex-direction: column; min-height: 270px; padding: 22px;
+      border: 1px solid var(--line); border-radius: 18px; background: var(--card);
+    }
+    .flight .date { color: var(--leaf); font-weight: 800; font-size: .86rem; }
+    .airport { margin: 20px 0 8px; font: 700 1.85rem/1 Georgia, serif; letter-spacing: -.04em; }
+    .airline { margin: 0; color: var(--muted); font-size: .92rem; }
+    .flight dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: auto 0 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; }
+    dd { margin: 2px 0 0; font-weight: 800; }
+    .price { color: var(--coral); font: 700 1.18rem Georgia, serif; }
+    .choices { display: grid; gap: 10px; margin: 15px 0 4px; }
+    .choice { padding: 10px; border-radius: 10px; background: #f3f5ef; font-size: .82rem; }
+    .choice strong { display: block; margin-bottom: 3px; }
+    .choice .from { color: var(--coral); font-weight: 800; }
+    .badge { display: inline-block; margin-left: 5px; padding: 2px 6px; border-radius: 999px; background: #dcece4; color: var(--leaf); font-size: .68rem; font-weight: 800; }
+    .badge.warn { background: #fae3d9; color: #a24831; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 42px; padding: 0 14px;
+      border-radius: 9px; background: var(--leaf); color: white; text-decoration: none; font-weight: 700; font-size: .88rem;
+    }
+    .flight .button { margin-top: 15px; }
+    .notice { margin-top: 19px; padding: 16px 18px; border-left: 4px solid var(--sun); background: #fff7dd; color: #62522d; font-size: .92rem; }
+    .itinerary { background: var(--ink); color: #f6f4ec; }
+    .itinerary .eyebrow { color: var(--sun); }
+    .itinerary .sub { color: #bfc9c2; }
+    .days { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 35px; }
+    .day { display: grid; grid-template-columns: 72px 1fr; gap: 15px; padding: 19px; border: 1px solid #375247; border-radius: 14px; }
+    .day-number { color: var(--sun); font: 700 1.7rem/1 Georgia, serif; }
+    .day h3 { margin: 2px 0 6px; font: 700 1.1rem Georgia, serif; }
+    .day p { margin: 0; color: #c8d0ca; font-size: .91rem; }
+    .city { grid-column: 1 / -1; margin: 19px 0 0; color: #8eb9a4; font-size: .77rem; font-weight: 800; letter-spacing: .12em; }
+    .tips-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; margin-top: 34px; }
+    .tip-box { padding: 27px; border-radius: 18px; background: var(--sky); }
+    .tip-box h3 { font: 700 1.45rem Georgia, serif; }
+    .tip-box ul { margin: 13px 0 0; padding-left: 20px; }
+    .tip-box li { margin: 8px 0; }
+    .info-grid, .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+    .info-card, .food-card { padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); }
+    .info-card h3, .food-card h3 { font: 700 1.38rem Georgia, serif; }
+    .info-card p { margin: 10px 0; color: var(--muted); font-size: .92rem; }
+    .info-card strong { color: var(--leaf); }
+    .info-card a { color: var(--leaf); font-weight: 700; }
+    .food-card { border-top: 5px solid var(--coral); }
+    .food-card img { width: 100%; height: 142px; object-fit: cover; border-radius: 11px; margin-bottom: 14px; }
+    .food-card p { margin: 5px 0 13px; color: var(--muted); font-size: .88rem; }
+    .food-card ol { margin: 0; padding-left: 21px; }
+    .food-card li { margin: 8px 0; }
+    .food-card a { color: var(--ink); text-decoration-color: var(--coral); text-underline-offset: 3px; }
+    .food-card .review { display: inline-block; margin-left: 4px; color: var(--leaf); font-size: .75rem; font-weight: 800; }
+    .credit { margin-top: 13px !important; font-size: .7rem !important; line-height: 1.35; }
+    .credit a { color: var(--muted); }
+    .tour-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
+    .tour-card { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .tour-card h3 { font: 700 1.35rem Georgia, serif; }
+    .tour-card p { color: var(--muted); font-size: .91rem; }
+    .tour-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0; }
+    .tour-meta span { padding: 4px 8px; border-radius: 999px; background: #eaf1e9; color: var(--leaf); font-size: .75rem; font-weight: 800; }
+    .book-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .book-links a { padding: 7px 10px; border: 1px solid var(--leaf); border-radius: 8px; color: var(--leaf); text-decoration: none; font-size: .8rem; font-weight: 800; }
+    .scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
+    .score { padding: 18px; border-radius: 15px; background: #eaf1e9; }
+    .score strong { display: block; color: var(--leaf); font: 700 2rem Georgia, serif; }
+    .score span { font-size: .86rem; }
+    .compact { margin-top: 42px; }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
+    @media (max-width: 840px) {
+      .hero-grid, .tips-grid { grid-template-columns: 1fr; }
+      .flights, .info-grid, .food-grid, .scores { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .hero { padding-top: 38px; }
+      .flights, .days, .info-grid, .food-grid, .scores, .tour-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .route { padding: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a class="brand" href="#">北往南，慢慢走</a>
+      <span class="tag">2026 · 08.01—08.19</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Taipei · Hanoi · Bangkok · Java</p>
+          <h1>一條不折返的<br>東南亞夏日路線。</h1>
+          <p class="lede">19 天，從臺北向西南走進河內、曼谷與爪哇。四段國際航班皆優先選擇直飛，讓時間留給街邊咖啡、夜市與火車窗外的火山。</p>
+        </div>
+        <aside class="route" aria-label="行程路線">
+          <div class="route-stop"><span class="pin">01</span>臺北 TPE <small>8/01</small></div>
+          <div class="route-stop"><span class="pin">02</span>河內 HAN <small>8/01—8/06</small></div>
+          <div class="route-stop"><span class="pin">03</span>曼谷 BKK / DMK <small>8/06—8/12</small></div>
+          <div class="route-stop"><span class="pin">04</span>雅加達與爪哇 <small>8/12—8/19</small></div>
+          <div class="route-stop"><span class="pin">05</span>回到臺北 TPE <small>8/19</small></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="flights">
+      <p class="eyebrow">Flight plan</p>
+      <h2>航班：直飛優先，票價透明。</h2>
+      <p class="sub">以下是以 Google Flights 路線頁與公開航班資料交叉核對的「最低參考價／可用直飛時刻」。票價為單人經濟艙未含可選加購，會隨庫存變動；點擊按鈕後請在 Google Flights 以相同日期確認並依價格排序。</p>
+      <div class="flights">
+        <article class="flight">
+          <span class="date">週六 · 8 月 1 日</span>
+          <h3 class="airport">TPE → HAN</h3>
+          <p class="airline">兩個直飛選擇 · 無紅眼</p>
+          <div class="choices">
+            <div class="choice"><strong>VietJet VJ941 <span class="badge">省錢優先</span></strong>12:10 → 14:20 · 3 小時 10 分<br><span class="from">US$95 起*</span></div>
+            <div class="choice"><strong>長榮 BR397 <span class="badge">舒適優先</span></strong>09:00 → 11:05 · 3 小時 05 分<br><span class="from">US$116 起*</span></div>
+          </div>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20TPE%20to%20HAN%20on%202026-08-01" target="_blank" rel="noopener">在 Google Flights 確認</a>
+        </article>
+        <article class="flight">
+          <span class="date">週四 · 8 月 6 日</span>
+          <h3 class="airport">HAN → BKK</h3>
+          <p class="airline">兩個直飛選擇 · 無紅眼</p>
+          <div class="choices">
+            <div class="choice"><strong>VietJet VJ901 <span class="badge">早到曼谷</span></strong>11:10 → 13:00 · 1 小時 50 分<br><span class="from">US$71 起*</span></div>
+            <div class="choice"><strong>VietJet VJ903 <span class="badge">睡飽出發</span></strong>15:45 → 17:45 · 2 小時<br><span class="from">US$73 起*</span></div>
+          </div>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20HAN%20to%20BKK%20on%202026-08-06" target="_blank" rel="noopener">在 Google Flights 確認</a>
+        </article>
+        <article class="flight">
+          <span class="date">週三 · 8 月 12 日</span>
+          <h3 class="airport">BKK / DMK → CGK</h3>
+          <p class="airline">兩個直飛選擇 · 避開凌晨</p>
+          <div class="choices">
+            <div class="choice"><strong>泰航 TG435（BKK）<span class="badge">最穩妥</span></strong>14:20 → 17:55 · 3 小時 35 分<br><span class="from">約 US$200 起*</span></div>
+            <div class="choice"><strong>Thai Lion SL118（DMK）<span class="badge warn">較省錢，需確認</span></strong>16:00 → 19:30 · 3 小時 30 分<br><span class="from">約 US$138–162*</span></div>
+          </div>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20Bangkok%20to%20CGK%20on%202026-08-12" target="_blank" rel="noopener">在 Google Flights 確認</a>
+        </article>
+        <article class="flight">
+          <span class="date">週三 · 8 月 19 日</span>
+          <h3 class="airport">CGK → TPE</h3>
+          <p class="airline">兩個直飛選擇 · 無紅眼</p>
+          <div class="choices">
+            <div class="choice"><strong>星宇 JX762 <span class="badge">較早抵臺</span></strong>12:15 → 18:55 · 5 小時 40 分<br><span class="from">約 US$130 起*</span></div>
+            <div class="choice"><strong>長榮 BR238 <span class="badge">每日班</span></strong>14:30 → 20:55 · 5 小時 25 分<br><span class="from">約 US$155 起*</span></div>
+          </div>
+          <a class="button" href="https://www.google.com/travel/flights?q=Flights%20from%20CGK%20to%20TPE%20on%202026-08-19" target="_blank" rel="noopener">在 Google Flights 確認</a>
+        </article>
+      </div>
+      <p class="notice"><strong>我的建議：</strong>選 VJ941 → VJ901 → TG435 → JX762，可完全避開紅眼；若預算第一，第三段改 SL118 最省，但近期公開航班紀錄有取消紀錄，付款前務必在 Google Flights 與航空公司官網再次確認。<br><br><strong>*價格說明：</strong>為 2026/07/13 查到的單程公開參考／路線起價，不是保留價；廉航行李、選位與付款手續費可能另計。</p>
+    </section>
+
+    <section class="wrap">
+      <p class="eyebrow">Entry & transport · Taiwan passport</p>
+      <h2>入境與叫車，一次準備好。</h2>
+      <p class="sub">以下以中華民國（臺灣）護照、觀光目的與本行程停留天數為前提。簽證政策可能變動，付款或出發前仍須以官方網站為準。</p>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>越南 · 河內</h3>
+          <p><strong>需要電子簽證。</strong> 建議辦單次入境 e-Visa：US$25，最長可停留 90 日；官方列示處理約 3 個工作天，請提早申請。</p>
+          <p><strong>叫車：</strong>Grab 最好上手；備用 Xanh SM（電動車）或 be。老城短程 GrabCar 約 VND 40,000–80,000；內排機場到老城約 VND 200,000–350,000。</p>
+          <a href="https://evisa.gov.vn/" target="_blank" rel="noopener">越南 e-Visa 官方網站 ↗</a>
+        </article>
+        <article class="info-card">
+          <h3>泰國 · 曼谷</h3>
+          <p><strong>免簽證。</strong> 臺灣護照觀光每次最長 60 日，簽證費為 NT$0；但出發前要填 <strong>TDAC 電子入境卡</strong>，並備妥回程票、住宿與財力證明。</p>
+          <p><strong>叫車：</strong>Grab 最方便，Bolt 可比價。市區 GrabCar 約 THB 120–300、短程約 THB 60–150；BKK 到市區約 THB 300–600，另可能有高速公路費。</p>
+          <a href="https://tdac.immigration.go.th/" target="_blank" rel="noopener">泰國 TDAC 官方網站 ↗</a>
+        </article>
+        <article class="info-card">
+          <h3>印尼 · 雅加達／爪哇</h3>
+          <p><strong>需要 VoA 或 e-VoA。</strong> 臺灣在適用名單內；30 日單次入境 IDR 500,000，可延長一次 30 日。建議線上 e-VoA 或抵達後櫃台辦理。</p>
+          <p><strong>叫車：</strong>同時安裝 Grab 與 Gojek 比價。市區 GrabCar／GoCar 約 IDR 30,000–70,000；機場到市中心約 IDR 180,000–250,000，另可能有過路費。</p>
+          <a href="https://evisa.imigrasi.go.id/" target="_blank" rel="noopener">印尼 e-VoA 官方網站 ↗</a>
+        </article>
+      </div>
+      <p class="notice"><strong>共同門檻：</strong>三國通常都要求護照至少剩餘 6 個月效期。越南請只使用官方 e-Visa 網站；泰國的 TDAC 是入境卡、不是簽證；印尼 VoA 另須持回程或續程機票。叫車價格為一般時段的參考，雨天、尖峰、過路費與機場附加費會提高費用。</p>
+    </section>
+
+    <section class="wrap">
+      <p class="eyebrow">Day tours · pickup included</p>
+      <h2>十個一日遊：集合後跟著走就好。</h2>
+      <p class="sub">每個城市提供兩個有接送、導覽與固定路線的選擇。價格是近期公布的每人參考價，實際依人數、外國人票價與季節變動。每張卡都給「線上比價」與「當地業者直訂」兩種入口。</p>
+      <div class="tour-grid">
+        <article class="tour-card">
+          <h3>河內｜寧平：長安船遊＋Mua Cave</h3>
+          <p>老城區飯店接送，石灰岩水道船遊、華閭／Mua Cave 擇一與午餐；適合第一次到北越、想省腦力的一天。</p>
+          <div class="tour-meta"><span>約 10–11 小時</span><span>US$35–55 起</span><span>飯店接送</span></div>
+          <div class="book-links"><a href="https://www.klook.com/en-TW/search/?query=Ninh%20Binh%20day%20tour%20from%20Hanoi" target="_blank" rel="noopener">線上比價：Klook ↗</a><a href="https://exploreninhbinh.com/tour/ninh-binh-boat-tour/" target="_blank" rel="noopener">當地直訂：Explore Ninh Binh ↗</a></div>
+        </article>
+        <article class="tour-card">
+          <h3>河內｜下龍灣日航：洞穴＋皮艇</h3>
+          <p>清晨由河內接送至碼頭，搭日航遊船走鐘乳洞、Titop／Luon Cave 與皮艇或竹筏，晚上回老城。</p>
+          <div class="tour-meta"><span>約 11–12 小時</span><span>US$55–95 起</span><span>交通＋船餐常含</span></div>
+          <div class="book-links"><a href="https://www.getyourguide.com/s/?q=Hanoi%20Halong%20Bay%20day%20cruise" target="_blank" rel="noopener">線上比價：GetYourGuide ↗</a><a href="https://indochinatodaytravel.com/" target="_blank" rel="noopener">當地直訂：Indochina Today ↗</a></div>
+        </article>
+
+        <article class="tour-card">
+          <h3>曼谷｜大城世界遺產＋河上船遊</h3>
+          <p>固定集合點或飯店接送，走 Wat Mahathat、Wat Yai Chai Mongkhon、Wat Chaiwatthanaram 與河道船遊，不必研究火車時刻。</p>
+          <div class="tour-meta"><span>約 10–12 小時</span><span>THB 1,590 起</span><span>英語導覽</span></div>
+          <div class="book-links"><a href="https://www.klook.com/en-TW/search/?query=Ayutthaya%20day%20tour%20Bangkok" target="_blank" rel="noopener">線上比價：Klook ↗</a><a href="https://monkeytravel.co/excursion/bangkok-ayutthaya-unesco-floating-market-boat-experience/" target="_blank" rel="noopener">當地直訂：Monkey Travel Asia ↗</a></div>
+        </article>
+        <article class="tour-card">
+          <h3>曼谷｜美功鐵道市場＋丹嫩莎朵</h3>
+          <p>早出發看火車穿越市場，接著搭長尾船進水上市場；想要更彈性可選私人車與飯店接送。</p>
+          <div class="tour-meta"><span>約 8–10 小時</span><span>THB 1,500 起</span><span>長尾船常另列</span></div>
+          <div class="book-links"><a href="https://www.viator.com/searchResults/all?text=Maeklong%20Damnoen%20Saduak%20Bangkok" target="_blank" rel="noopener">線上比價：Viator ↗</a><a href="https://lampoooceantravel.com/bangkok-tour-travel-packages/ayuthaya-tour/" target="_blank" rel="noopener">當地直訂：Lampoo Ocean Travel ↗</a></div>
+        </article>
+
+        <article class="tour-card">
+          <h3>雅加達｜茂物植物園＋瀑布私團</h3>
+          <p>雅加達飯店出發的冷涼近郊日，含植物園、簡單瀑布步道與私人司機；比自行處理塞車與轉乘更輕鬆。</p>
+          <div class="tour-meta"><span>約 8–10 小時</span><span>私團報價制</span><span>接送＋過路費</span></div>
+          <div class="book-links"><a href="https://www.viator.com/searchResults/all?text=Jakarta%20Bogor%20day%20trip" target="_blank" rel="noopener">線上比價：Viator ↗</a><a href="https://ridwanguidebogor.com/jakarta-day-trip-bogor-nature-relax-tour/" target="_blank" rel="noopener">當地直訂：Ridwan Guide Bogor ↗</a></div>
+        </article>
+        <article class="tour-card">
+          <h3>雅加達｜千島群島 Sepa Island</h3>
+          <p>固定碼頭集合，快艇往返、午餐與島上活動一次處理；適合作為雅加達塞車之外的海島休息日。</p>
+          <div class="tour-meta"><span>約 8 小時</span><span>IDR 1,350,000 起</span><span>共享團</span></div>
+          <div class="book-links"><a href="https://www.klook.com/en-TW/search/?query=Jakarta%20Thousand%20Islands%20day%20tour" target="_blank" rel="noopener">線上比價：Klook ↗</a><a href="https://bertamasya.com/product/sepa-island-day-trip/" target="_blank" rel="noopener">當地直訂：Bertamasya Indonesia ↗</a></div>
+        </article>
+
+        <article class="tour-card">
+          <h3>萬隆｜Ciwidey＋白色火山湖</h3>
+          <p>飯店接送到 Kawah Putih、茶園與湖區；山區路線開車較久，包成一日遊比 Grab 點到點更實際。</p>
+          <div class="tour-meta"><span>約 8 小時</span><span>IDR 720,000 起／2 人</span><span>私人車</span></div>
+          <div class="book-links"><a href="https://www.getyourguide.com/s/?q=Bandung%20Kawah%20Putih%20day%20tour" target="_blank" rel="noopener">線上比價：GetYourGuide ↗</a><a href="https://bertamasya.com/product/kawah-putih-ciwidey-day-tour-from-bandung/" target="_blank" rel="noopener">當地直訂：Bertamasya Indonesia ↗</a></div>
+        </article>
+        <article class="tour-card">
+          <h3>萬隆｜Lembang 火山＋森林農場</h3>
+          <p>北萬隆的 Tangkuban Perahu、溫泉／農場或蘭花森林由業者依天候排定；只要指定「Lembang 一日私人團」。</p>
+          <div class="tour-meta"><span>約 8–10 小時</span><span>報價制</span><span>私人車＋司機</span></div>
+          <div class="book-links"><a href="https://www.klook.com/en-TW/search/?query=Bandung%20Lembang%20day%20tour" target="_blank" rel="noopener">線上比價：Klook ↗</a><a href="https://tourbandung.com/" target="_blank" rel="noopener">當地直訂：Tour Bandung ↗</a></div>
+        </article>
+
+        <article class="tour-card">
+          <h3>日惹｜婆羅浮屠＋普蘭巴南</h3>
+          <p>最經典且最無腦的一日：飯店接送、兩座世界遺產、午餐與回程；婆羅浮屠登塔名額有限，務必先確認票種。</p>
+          <div class="tour-meta"><span>約 8–10 小時</span><span>US$90–139 起</span><span>私人車</span></div>
+          <div class="book-links"><a href="https://www.klook.com/en-TW/search/?query=Yogyakarta%20Borobudur%20Prambanan%20day%20tour" target="_blank" rel="noopener">線上比價：Klook ↗</a><a href="https://yogyakartatour.com/tours/borobudur-temple-and-prambanan-temple-tour/" target="_blank" rel="noopener">當地直訂：YogyakartaTour.com ↗</a></div>
+        </article>
+        <article class="tour-card">
+          <h3>日惹｜Merapi 吉普車＋Jomblang 洞穴</h3>
+          <p>凌晨接送看火山日出，接著有繩索教練與裝備進 Jomblang；活動強度較高，但全程由業者處理接送與安全裝備。</p>
+          <div class="tour-meta"><span>約 10–12 小時</span><span>IDR 900,000 起／4 人</span><span>私人團</span></div>
+          <div class="book-links"><a href="https://www.viator.com/searchResults/all?text=Yogyakarta%20Merapi%20Jomblang%20Cave" target="_blank" rel="noopener">線上比價：Viator ↗</a><a href="https://mountmerapitour.com/tour/merapi-volcano-and-jomblang-cave-tour/" target="_blank" rel="noopener">當地直訂：Mount Merapi Tour ↗</a></div>
+        </article>
+      </div>
+      <p class="notice"><strong>當地怎麼訂？</strong> 可以。最穩妥是請住宿櫃檯代訂已合作的持牌業者，或直接用卡片中的當地業者網站／WhatsApp 詢問。請在付款前以文字確認：接送範圍、外國人門票、午餐、保險、船費／裝備費、取消條款與導遊語言。婆羅浮屠登塔與 Jomblang 洞穴皆有名額／天候限制，建議至少提前 3–5 天。</p>
+    </section>
+
+    <section class="itinerary">
+      <div class="wrap">
+        <p class="eyebrow">Day by day</p>
+        <h2>19 天行程，不把每一天塞滿。</h2>
+        <p class="sub">每天至多兩個觀光重點；抵達日留白、長距離移動放在白天，爪哇段以火車串連，不需要額外國內航班。</p>
+        <div class="days">
+          <p class="city">河內 · 8/01—8/06</p>
+          <article class="day"><div class="day-number">01</div><div><h3>抵達河內</h3><p>晚間抵達後入住老城區；只安排一碗熱河粉與早睡。</p></div></article>
+          <article class="day"><div class="day-number">02</div><div><h3>老城與還劍湖</h3><p>早晨咖啡、還劍湖、聖若瑟主教座堂，傍晚逛老城夜市。</p></div></article>
+          <article class="day"><div class="day-number">03</div><div><h3>寧平一日</h3><p>長安／三谷水上行程與臥龍山。選小團或包車，晚上回河內。</p></div></article>
+          <article class="day"><div class="day-number">04</div><div><h3>下龍灣日遊</h3><p>偏好放鬆可改成下龍灣日遊；不想趕路則留在河內看博物館。</p></div></article>
+          <article class="day"><div class="day-number">05</div><div><h3>慢逛與備行李</h3><p>文廟、火車街附近咖啡與最後採買；晚上不排太晚。</p></div></article>
+          <p class="city">曼谷 · 8/06—8/12</p>
+          <article class="day"><div class="day-number">06</div><div><h3>飛往曼谷</h3><p>中午抵達 BKK，下午入住河岸或 Ari 區；傍晚按摩與夜市。</p></div></article>
+          <article class="day"><div class="day-number">07</div><div><h3>舊城寺院</h3><p>大皇宮與臥佛寺；鄭王廟留給下一次，用渡船移動並避開正午日曬。</p></div></article>
+          <article class="day"><div class="day-number">08</div><div><h3>市場與唐人街</h3><p>早上選安帕瓦或洽圖洽，晚上把胃留給耀華力路。</p></div></article>
+          <article class="day"><div class="day-number">09</div><div><h3>曼谷留白日</h3><p>咖啡店、商場、泰式料理課或按摩；替雨天保留彈性。</p></div></article>
+          <article class="day"><div class="day-number">10</div><div><h3>大城一日</h3><p>火車或包車往返大城古城；若不想移動，改逛 Talat Noi。</p></div></article>
+          <article class="day"><div class="day-number">11</div><div><h3>最後一晚曼谷</h3><p>收尾採買、確認隔日赴 DMK 的車程與登機行李重量。</p></div></article>
+          <p class="city">雅加達 → 萬隆 → 日惹 · 8/12—8/19</p>
+          <article class="day"><div class="day-number">12</div><div><h3>飛往雅加達</h3><p>下午由 DMK 直飛 CGK，晚上住市中心或機場快線方便的位置。</p></div></article>
+          <article class="day"><div class="day-number">13</div><div><h3>雅加達老城</h3><p>Kota Tua、Sunda Kelapa 舊港與 Glodok；避開尖峰塞車。</p></div></article>
+          <article class="day"><div class="day-number">14</div><div><h3>高速鐵路到萬隆</h3><p>Whoosh 前往萬隆（另計交通），下午 Braga 街與城市散步。</p></div></article>
+          <article class="day"><div class="day-number">15</div><div><h3>萬隆高地</h3><p>茶園或火山景觀選一處；晚上搭火車往日惹或隔日早發。</p></div></article>
+          <article class="day"><div class="day-number">16</div><div><h3>抵達日惹</h3><p>日惹王宮、Taman Sari 與 Malioboro；長程火車日不再排景點。</p></div></article>
+          <article class="day"><div class="day-number">17</div><div><h3>婆羅浮屠日出</h3><p>早起看婆羅浮屠；午後休息，傍晚逛日惹市區。</p></div></article>
+          <article class="day"><div class="day-number">18</div><div><h3>火車回雅加達</h3><p>日惹至雅加達約 7–8 小時，建議住 CGK 附近，為隔日直飛留足餘裕。</p></div></article>
+          <article class="day"><div class="day-number">19</div><div><h3>回到臺北</h3><p>12:15 自 CGK 起飛，18:55 抵達桃園；保留早上前往機場的時間。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="eyebrow">Eat nearby, not everywhere</p>
+      <h2>五座城市、五個必吃清單。</h2>
+      <p class="sub">不把五間店硬塞進同一天。每座城市選 5 個適合穿插在既定景點之間的地點；依所在區域安排，可避免為了一餐橫越整座城市。出發前請以 Google Maps 確認營業日與是否需要候位。</p>
+      <div class="food-grid">
+        <article class="food-card">
+          <h3>河內｜老城區為主</h3>
+          <img src="assets/food/hanoi-pho.jpg" alt="越南河粉" loading="lazy">
+          <p>配合還劍湖、老城與文廟日。</p>
+          <ol>
+            <li><strong>Phở Gia Truyền Bát Đàn</strong>｜牛肉河粉 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Pho+Gia+Truyen+Bat+Dan+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Bún Chả Hương Liên</strong>｜烤肉米線 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Bun+Cha+Huong+Lien+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Bánh Mì 25</strong>｜法國麵包 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Banh+Mi+25+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Chả Cá Thăng Long</strong>｜薑黃魚鍋 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Cha+Ca+Thang+Long+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Cà Phê Giảng</strong>｜蛋咖啡 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Giang+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+          </ol>
+          <p class="credit">圖片：Vyacheslav Argenberg，<a href="https://commons.wikimedia.org/wiki/File:Pho_Vietnamese_noodle_soup_in_Ho_Chi_Minh_City,_Vietnam.jpg" target="_blank" rel="noopener">CC BY 4.0／Wikimedia Commons ↗</a></p>
+        </article>
+        <article class="food-card">
+          <h3>曼谷｜舊城＋耀華力</h3>
+          <img src="assets/food/bangkok-pad-thai.jpg" alt="泰式炒河粉" loading="lazy">
+          <p>寺院日吃舊城，唐人街日集中吃耀華力。</p>
+          <ol>
+            <li><strong>Thip Samai</strong>｜蛋包炒河粉 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Thip+Samai+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Krua Apsorn</strong>｜泰式家常菜、蟹肉蛋 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Krua+Apsorn+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Jay Fai</strong>｜蟹肉蛋捲（需早到或預約） <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Jay+Fai+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Nai Ek Roll Noodles</strong>｜胡椒捲粉湯 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Nai+Ek+Roll+Noodles+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Lim Lao Ngow</strong>｜魚丸麵 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Lim+Lao+Ngow+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+          </ol>
+          <p class="credit">圖片：BenFrantzDale，<a href="https://commons.wikimedia.org/wiki/File:Pad_thai.jpg" target="_blank" rel="noopener">CC BY-SA 3.0／Wikimedia Commons ↗</a></p>
+        </article>
+        <article class="food-card">
+          <h3>雅加達｜Menteng＋老城</h3>
+          <img src="assets/food/jakarta-nasi-goreng.jpg" alt="印尼炒飯" loading="lazy">
+          <p>避開塞車：同區吃完再移動。</p>
+          <ol>
+            <li><strong>Nasi Goreng Kambing Kebon Sirih</strong>｜羊肉炒飯 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Nasi+Goreng+Kambing+Kebon+Sirih+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Gado-Gado Bonbin</strong>｜花生醬沙拉 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Gado-Gado+Bonbin+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Bakmi Gang Kelinci</strong>｜印尼麵 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Bakmi+Gang+Kelinci+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Kwetiau Sapi 78</strong>｜牛肉粿條 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Kwetiau+Sapi+78+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Sate Khas Senayan</strong>｜沙嗲串燒 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Khas+Senayan+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+          </ol>
+          <p class="credit">圖片：shankar s.，<a href="https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Kampung_(11967588375).jpg" target="_blank" rel="noopener">CC BY 2.0／Wikimedia Commons ↗</a></p>
+        </article>
+        <article class="food-card">
+          <h3>萬隆｜Braga 周邊</h3>
+          <img src="assets/food/bandung-nasi-goreng.jpg" alt="印尼街頭料理" loading="lazy">
+          <p>與抵達日、Braga 街散步同一天最順。</p>
+          <ol>
+            <li><strong>Batagor Kingsley</strong>｜炸魚丸豆腐 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Batagor+Kingsley+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Mie Rica Kejaksaan</strong>｜辣味雞肉麵 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Mie+Rica+Kejaksaan+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Sate Hadori</strong>｜羊肉沙嗲 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Hadori+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Cuanki Serayu</strong>｜萬隆魚丸湯 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Cuanki+Serayu+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Warung Nasi Ibu Imas</strong>｜巽他家常菜 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Warung+Nasi+Ibu+Imas+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+          </ol>
+          <p class="credit">圖片：Wee Hong，<a href="https://commons.wikimedia.org/wiki/File:Nasi_goreng_paprik.jpg" target="_blank" rel="noopener">CC BY-SA 4.0／Wikimedia Commons ↗</a></p>
+        </article>
+        <article class="food-card">
+          <h3>日惹｜王宮＋Malioboro</h3>
+          <img src="assets/food/yogyakarta-gudeg.jpg" alt="日惹 Gudeg 料理" loading="lazy">
+          <p>配合王宮與婆羅浮屠日的晚餐安排。</p>
+          <ol>
+            <li><strong>Gudeg Yu Djum</strong>｜日惹甜燉嫩菠蘿蜜 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Gudeg+Yu+Djum+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Sate Klathak Pak Pong</strong>｜鹽烤羊肉串 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Klathak+Pak+Pong+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Bakmi Jawa Mbah Gito</strong>｜爪哇炒麵 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Bakmi+Jawa+Mbah+Gito+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Oseng-Oseng Mercon Bu Narti</strong>｜辣炒牛肉 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Oseng-Oseng+Mercon+Bu+Narti+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Kopi Klotok</strong>｜鄉村早餐與咖啡 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Kopi+Klotok+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+          </ol>
+          <p class="credit">圖片：Midori，<a href="https://commons.wikimedia.org/wiki/File:Gudeg_Wijilan_Yogyakarta_Ayam.JPG" target="_blank" rel="noopener">CC BY 3.0／Wikimedia Commons ↗</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="eyebrow">Money & safety</p>
+      <h2>現金要帶，但不必全程用現金。</h2>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <h3>換匯與刷卡策略</h3>
+          <ul>
+            <li><strong>越南（VND）：</strong>最需要現金。路邊小吃、傳統市場與小店多偏好現金；飯店、連鎖店與較好的餐廳可刷 Visa／Mastercard。抵達先換或 ATM 提領約 2–3 天的現金。</li>
+            <li><strong>泰國（THB）：</strong>現金與刷卡並用。商場、飯店、連鎖餐廳可刷卡，但夜市、小店與部分 Grab 付款仍建議備現金。外卡 ATM 常收約 THB 220 手續費，宜單次多提一點。</li>
+            <li><strong>印尼（IDR）：</strong>雅加達、萬隆、日惹的飯店／商場可刷卡；叫車、街邊餐飲與小店仍應備現金。國際旅客通常不能直接使用 QRIS，Grab／Gojek 可先嘗試綁海外卡。</li>
+            <li><strong>實用做法：</strong>帶兩張不同發卡行的 Visa／Mastercard 加少量美金或台幣備用；ATM 螢幕若問是否以台幣結算，選擇<strong>當地幣別</strong>，避免動態貨幣轉換匯率。</li>
+          </ul>
+        </div>
+        <div class="tip-box">
+          <h3>安全分數：日常旅遊觀感</h3>
+          <p>這不是官方犯罪率，也不是保證；以白天活動、交通、夜間步行、常見詐騙與旅客求助便利性綜合評估。正常注意隨身物品與叫車核對車牌即可。</p>
+          <div class="scores">
+            <div class="score"><strong>7.0</strong><span>河內<br>過馬路與機車最需注意</span></div>
+            <div class="score"><strong>7.5</strong><span>曼谷<br>交通、觀光詐騙與夜生活區</span></div>
+            <div class="score"><strong>6.5</strong><span>雅加達<br>塞車、扒竊與晚間移動</span></div>
+            <div class="score"><strong>7.0</strong><span>萬隆<br>交通與山區天候</span></div>
+            <div class="score"><strong>7.5</strong><span>日惹<br>相對悠閒，仍防觀光區扒竊</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="notice"><strong>安全底線：</strong>深夜不要獨自走偏僻巷弄；叫車只接受 App 內顯示的車牌與司機；護照與主卡分開放；遇到 ATM 附近主動搭訕或要求換鈔，直接離開。印尼與泰國遇雨、下班尖峰時，路上時間與車資都會上升。</p>
+    </section>
+
+    <section class="wrap">
+      <p class="eyebrow">Before you book</p>
+      <h2>兩個必要提醒。</h2>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <h3>訂票順序</h3>
+          <ul>
+            <li>先鎖定四段國際票；其中 TPE→HAN 與 CGK→TPE 的價格最容易影響總預算。</li>
+            <li>廉航基本票通常不含托運行李、選位與餐點；比較時請把行李費加回。</li>
+            <li>8/12 的 DMK→CGK 建議至少提前 2.5 小時到廊曼機場。</li>
+          </ul>
+        </div>
+        <div class="tip-box">
+          <h3>爪哇段的彈性</h3>
+          <ul>
+            <li>萬隆與日惹可依火車票調整順序；先確認 Kereta Api Indonesia 的班次。</li>
+            <li>若不想日惹→雅加達的長程火車，可將 8/18 改為國內航班，但不會是本行程的最低碳／最低飛行方案。</li>
+            <li>入境、簽證與護照效期須依持照國與當日規定自行確認。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    行程建立於 2026/07/13 · 航班與票價為規劃參考，結帳前請以 Google Flights 與航空公司頁面的即時結果為準。
+  </footer>
+</body>
+</html>
