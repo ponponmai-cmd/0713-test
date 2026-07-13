@@ -101,6 +101,9 @@
     .food-card ol { margin: 0; padding-left: 21px; }
     .food-card li { margin: 8px 0; }
     .food-card a { color: var(--ink); text-decoration-color: var(--coral); text-underline-offset: 3px; }
+    .food-card .review { display: inline-block; margin-left: 4px; color: var(--leaf); font-size: .75rem; font-weight: 800; }
+    .credit { margin-top: 13px !important; font-size: .7rem !important; line-height: 1.35; }
+    .credit a { color: var(--muted); }
     .scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
     .score { padding: 18px; border-radius: 15px; background: #eaf1e9; }
     .score strong { display: block; color: var(--leaf); font: 700 2rem Georgia, serif; }
@@ -261,63 +264,68 @@
       <div class="food-grid">
         <article class="food-card">
           <h3>河內｜老城區為主</h3>
-          <img src="https://source.unsplash.com/800x500/?vietnamese-pho,food" alt="越南河粉示意圖" loading="lazy">
+          <img src="assets/food/hanoi-pho.jpg" alt="越南河粉" loading="lazy">
           <p>配合還劍湖、老城與文廟日。</p>
           <ol>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pho+Gia+Truyen+Bat+Dan+Hanoi" target="_blank" rel="noopener"><strong>Phở Gia Truyền Bát Đàn</strong></a>｜牛肉河粉</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bun+Cha+Huong+Lien+Hanoi" target="_blank" rel="noopener"><strong>Bún Chả Hương Liên</strong></a>｜烤肉米線</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Banh+Mi+25+Hanoi" target="_blank" rel="noopener"><strong>Bánh Mì 25</strong></a>｜法國麵包</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cha+Ca+Thang+Long+Hanoi" target="_blank" rel="noopener"><strong>Chả Cá Thăng Long</strong></a>｜薑黃魚鍋</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Giang+Hanoi" target="_blank" rel="noopener"><strong>Cà Phê Giảng</strong></a>｜蛋咖啡</li>
+            <li><strong>Phở Gia Truyền Bát Đàn</strong>｜牛肉河粉 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Pho+Gia+Truyen+Bat+Dan+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Bún Chả Hương Liên</strong>｜烤肉米線 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Bun+Cha+Huong+Lien+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Bánh Mì 25</strong>｜法國麵包 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Banh+Mi+25+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Chả Cá Thăng Long</strong>｜薑黃魚鍋 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Cha+Ca+Thang+Long+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Cà Phê Giảng</strong>｜蛋咖啡 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Giang+Hanoi" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
           </ol>
+          <p class="credit">圖片：Vyacheslav Argenberg，<a href="https://commons.wikimedia.org/wiki/File:Pho_Vietnamese_noodle_soup_in_Ho_Chi_Minh_City,_Vietnam.jpg" target="_blank" rel="noopener">CC BY 4.0／Wikimedia Commons ↗</a></p>
         </article>
         <article class="food-card">
           <h3>曼谷｜舊城＋耀華力</h3>
-          <img src="https://source.unsplash.com/800x500/?pad-thai,thailand-food" alt="泰式炒河粉示意圖" loading="lazy">
+          <img src="assets/food/bangkok-pad-thai.jpg" alt="泰式炒河粉" loading="lazy">
           <p>寺院日吃舊城，唐人街日集中吃耀華力。</p>
           <ol>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Thip+Samai+Bangkok" target="_blank" rel="noopener"><strong>Thip Samai</strong></a>｜蛋包炒河粉</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Krua+Apsorn+Bangkok" target="_blank" rel="noopener"><strong>Krua Apsorn</strong></a>｜泰式家常菜、蟹肉蛋</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Jay+Fai+Bangkok" target="_blank" rel="noopener"><strong>Jay Fai</strong></a>｜蟹肉蛋捲（需早到或預約）</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Nai+Ek+Roll+Noodles+Bangkok" target="_blank" rel="noopener"><strong>Nai Ek Roll Noodles</strong></a>｜胡椒捲粉湯</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Lim+Lao+Ngow+Bangkok" target="_blank" rel="noopener"><strong>Lim Lao Ngow</strong></a>｜魚丸麵</li>
+            <li><strong>Thip Samai</strong>｜蛋包炒河粉 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Thip+Samai+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Krua Apsorn</strong>｜泰式家常菜、蟹肉蛋 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Krua+Apsorn+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Jay Fai</strong>｜蟹肉蛋捲（需早到或預約） <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Jay+Fai+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Nai Ek Roll Noodles</strong>｜胡椒捲粉湯 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Nai+Ek+Roll+Noodles+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Lim Lao Ngow</strong>｜魚丸麵 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Lim+Lao+Ngow+Bangkok" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
           </ol>
+          <p class="credit">圖片：BenFrantzDale，<a href="https://commons.wikimedia.org/wiki/File:Pad_thai.jpg" target="_blank" rel="noopener">CC BY-SA 3.0／Wikimedia Commons ↗</a></p>
         </article>
         <article class="food-card">
           <h3>雅加達｜Menteng＋老城</h3>
-          <img src="https://source.unsplash.com/800x500/?nasi-goreng,indonesian-food" alt="印尼炒飯示意圖" loading="lazy">
+          <img src="assets/food/jakarta-nasi-goreng.jpg" alt="印尼炒飯" loading="lazy">
           <p>避開塞車：同區吃完再移動。</p>
           <ol>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Nasi+Goreng+Kambing+Kebon+Sirih+Jakarta" target="_blank" rel="noopener"><strong>Nasi Goreng Kambing Kebon Sirih</strong></a>｜羊肉炒飯</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Gado-Gado+Bonbin+Jakarta" target="_blank" rel="noopener"><strong>Gado-Gado Bonbin</strong></a>｜花生醬沙拉</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bakmi+Gang+Kelinci+Jakarta" target="_blank" rel="noopener"><strong>Bakmi Gang Kelinci</strong></a>｜印尼麵</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kwetiau+Sapi+78+Jakarta" target="_blank" rel="noopener"><strong>Kwetiau Sapi 78</strong></a>｜牛肉粿條</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Khas+Senayan+Jakarta" target="_blank" rel="noopener"><strong>Sate Khas Senayan</strong></a>｜沙嗲串燒</li>
+            <li><strong>Nasi Goreng Kambing Kebon Sirih</strong>｜羊肉炒飯 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Nasi+Goreng+Kambing+Kebon+Sirih+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Gado-Gado Bonbin</strong>｜花生醬沙拉 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Gado-Gado+Bonbin+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Bakmi Gang Kelinci</strong>｜印尼麵 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Bakmi+Gang+Kelinci+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Kwetiau Sapi 78</strong>｜牛肉粿條 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Kwetiau+Sapi+78+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Sate Khas Senayan</strong>｜沙嗲串燒 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Khas+Senayan+Jakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
           </ol>
+          <p class="credit">圖片：shankar s.，<a href="https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Kampung_(11967588375).jpg" target="_blank" rel="noopener">CC BY 2.0／Wikimedia Commons ↗</a></p>
         </article>
         <article class="food-card">
           <h3>萬隆｜Braga 周邊</h3>
-          <img src="https://source.unsplash.com/800x500/?indonesian-street-food" alt="印尼街頭小吃示意圖" loading="lazy">
+          <img src="assets/food/bandung-nasi-goreng.jpg" alt="印尼街頭料理" loading="lazy">
           <p>與抵達日、Braga 街散步同一天最順。</p>
           <ol>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Batagor+Kingsley+Bandung" target="_blank" rel="noopener"><strong>Batagor Kingsley</strong></a>｜炸魚丸豆腐</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mie+Rica+Kejaksaan+Bandung" target="_blank" rel="noopener"><strong>Mie Rica Kejaksaan</strong></a>｜辣味雞肉麵</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Hadori+Bandung" target="_blank" rel="noopener"><strong>Sate Hadori</strong></a>｜羊肉沙嗲</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cuanki+Serayu+Bandung" target="_blank" rel="noopener"><strong>Cuanki Serayu</strong></a>｜萬隆魚丸湯</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Warung+Nasi+Ibu+Imas+Bandung" target="_blank" rel="noopener"><strong>Warung Nasi Ibu Imas</strong></a>｜巽他家常菜</li>
+            <li><strong>Batagor Kingsley</strong>｜炸魚丸豆腐 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Batagor+Kingsley+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Mie Rica Kejaksaan</strong>｜辣味雞肉麵 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Mie+Rica+Kejaksaan+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Sate Hadori</strong>｜羊肉沙嗲 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Hadori+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Cuanki Serayu</strong>｜萬隆魚丸湯 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Cuanki+Serayu+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Warung Nasi Ibu Imas</strong>｜巽他家常菜 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Warung+Nasi+Ibu+Imas+Bandung" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
           </ol>
+          <p class="credit">圖片：Wee Hong，<a href="https://commons.wikimedia.org/wiki/File:Nasi_goreng_paprik.jpg" target="_blank" rel="noopener">CC BY-SA 4.0／Wikimedia Commons ↗</a></p>
         </article>
         <article class="food-card">
           <h3>日惹｜王宮＋Malioboro</h3>
-          <img src="https://source.unsplash.com/800x500/?javanese-food,indonesia" alt="爪哇料理示意圖" loading="lazy">
+          <img src="assets/food/yogyakarta-gudeg.jpg" alt="日惹 Gudeg 料理" loading="lazy">
           <p>配合王宮與婆羅浮屠日的晚餐安排。</p>
           <ol>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Gudeg+Yu+Djum+Yogyakarta" target="_blank" rel="noopener"><strong>Gudeg Yu Djum</strong></a>｜日惹甜燉嫩菠蘿蜜</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Klathak+Pak+Pong+Yogyakarta" target="_blank" rel="noopener"><strong>Sate Klathak Pak Pong</strong></a>｜鹽烤羊肉串</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bakmi+Jawa+Mbah+Gito+Yogyakarta" target="_blank" rel="noopener"><strong>Bakmi Jawa Mbah Gito</strong></a>｜爪哇炒麵</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Oseng-Oseng+Mercon+Bu+Narti+Yogyakarta" target="_blank" rel="noopener"><strong>Oseng-Oseng Mercon Bu Narti</strong></a>｜辣炒牛肉</li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kopi+Klotok+Yogyakarta" target="_blank" rel="noopener"><strong>Kopi Klotok</strong></a>｜鄉村早餐與咖啡</li>
+            <li><strong>Gudeg Yu Djum</strong>｜日惹甜燉嫩菠蘿蜜 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Gudeg+Yu+Djum+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Sate Klathak Pak Pong</strong>｜鹽烤羊肉串 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Klathak+Pak+Pong+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Bakmi Jawa Mbah Gito</strong>｜爪哇炒麵 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Bakmi+Jawa+Mbah+Gito+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Oseng-Oseng Mercon Bu Narti</strong>｜辣炒牛肉 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Oseng-Oseng+Mercon+Bu+Narti+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
+            <li><strong>Kopi Klotok</strong>｜鄉村早餐與咖啡 <a class="review" href="https://www.google.com/maps/search/?api=1&amp;query=Kopi+Klotok+Yogyakarta" target="_blank" rel="noopener">查看 Google 評論 ↗</a></li>
           </ol>
+          <p class="credit">圖片：Midori，<a href="https://commons.wikimedia.org/wiki/File:Gudeg_Wijilan_Yogyakarta_Ayam.JPG" target="_blank" rel="noopener">CC BY 3.0／Wikimedia Commons ↗</a></p>
         </article>
       </div>
     </section>
