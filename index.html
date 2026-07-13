@@ -83,15 +83,26 @@
     .tip-box h3 { font: 700 1.45rem Georgia, serif; }
     .tip-box ul { margin: 13px 0 0; padding-left: 20px; }
     .tip-box li { margin: 8px 0; }
+    .info-grid, .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+    .info-card, .food-card { padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); }
+    .info-card h3, .food-card h3 { font: 700 1.38rem Georgia, serif; }
+    .info-card p { margin: 10px 0; color: var(--muted); font-size: .92rem; }
+    .info-card strong { color: var(--leaf); }
+    .info-card a { color: var(--leaf); font-weight: 700; }
+    .food-card { border-top: 5px solid var(--coral); }
+    .food-card p { margin: 5px 0 13px; color: var(--muted); font-size: .88rem; }
+    .food-card ol { margin: 0; padding-left: 21px; }
+    .food-card li { margin: 8px 0; }
+    .compact { margin-top: 42px; }
     footer { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
     @media (max-width: 840px) {
       .hero-grid, .tips-grid { grid-template-columns: 1fr; }
-      .flights { grid-template-columns: 1fr 1fr; }
+      .flights, .info-grid, .food-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 28px, 1120px); }
       .hero { padding-top: 38px; }
-      .flights, .days { grid-template-columns: 1fr; }
+      .flights, .days, .info-grid, .food-grid { grid-template-columns: 1fr; }
       section { padding: 58px 0; }
       .route { padding: 23px; }
     }
@@ -164,11 +175,38 @@
       <p class="notice"><strong>預估機票合計：US$434 起（約 NT$14,200）。</strong> 此為四段最低公開參考價的加總，不是已鎖定的套票價格。四段均規劃直飛，所以沒有超過 6 小時的轉機；曼谷的 BKK 與 DMK 是不同機場，但分別在 8/06 抵達、8/12 出發，無同日轉場問題。</p>
     </section>
 
+    <section class="wrap">
+      <p class="eyebrow">Entry & transport · Taiwan passport</p>
+      <h2>入境與叫車，一次準備好。</h2>
+      <p class="sub">以下以中華民國（臺灣）護照、觀光目的與本行程停留天數為前提。簽證政策可能變動，付款或出發前仍須以官方網站為準。</p>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>越南 · 河內</h3>
+          <p><strong>需要電子簽證。</strong> 建議辦單次入境 e-Visa：US$25，最長可停留 90 日；官方列示處理約 3 個工作天，請提早申請。</p>
+          <p><strong>叫車：</strong>Grab 最好上手；備用 Xanh SM（電動車）或 be。老城短程 GrabCar 約 VND 40,000–80,000；內排機場到老城約 VND 200,000–350,000。</p>
+          <a href="https://evisa.gov.vn/" target="_blank" rel="noopener">越南 e-Visa 官方網站 ↗</a>
+        </article>
+        <article class="info-card">
+          <h3>泰國 · 曼谷</h3>
+          <p><strong>免簽證。</strong> 臺灣護照觀光每次最長 60 日，簽證費為 NT$0；但出發前要填 <strong>TDAC 電子入境卡</strong>，並備妥回程票、住宿與財力證明。</p>
+          <p><strong>叫車：</strong>Grab 最方便，Bolt 可比價。市區 GrabCar 約 THB 120–300、短程約 THB 60–150；BKK 到市區約 THB 300–600，另可能有高速公路費。</p>
+          <a href="https://tdac.immigration.go.th/" target="_blank" rel="noopener">泰國 TDAC 官方網站 ↗</a>
+        </article>
+        <article class="info-card">
+          <h3>印尼 · 雅加達／爪哇</h3>
+          <p><strong>需要 VoA 或 e-VoA。</strong> 臺灣在適用名單內；30 日單次入境 IDR 500,000，可延長一次 30 日。建議線上 e-VoA 或抵達後櫃台辦理。</p>
+          <p><strong>叫車：</strong>同時安裝 Grab 與 Gojek 比價。市區 GrabCar／GoCar 約 IDR 30,000–70,000；機場到市中心約 IDR 180,000–250,000，另可能有過路費。</p>
+          <a href="https://evisa.imigrasi.go.id/" target="_blank" rel="noopener">印尼 e-VoA 官方網站 ↗</a>
+        </article>
+      </div>
+      <p class="notice"><strong>共同門檻：</strong>三國通常都要求護照至少剩餘 6 個月效期。越南請只使用官方 e-Visa 網站；泰國的 TDAC 是入境卡、不是簽證；印尼 VoA 另須持回程或續程機票。叫車價格為一般時段的參考，雨天、尖峰、過路費與機場附加費會提高費用。</p>
+    </section>
+
     <section class="itinerary">
       <div class="wrap">
         <p class="eyebrow">Day by day</p>
         <h2>19 天行程，不把每一天塞滿。</h2>
-        <p class="sub">把抵達日留白、把長距離移動放在白天，並把爪哇段設計為火車移動，不需要額外國內航班。</p>
+        <p class="sub">每天至多兩個觀光重點；抵達日留白、長距離移動放在白天，爪哇段以火車串連，不需要額外國內航班。</p>
         <div class="days">
           <p class="city">河內 · 8/01—8/06</p>
           <article class="day"><div class="day-number">01</div><div><h3>抵達河內</h3><p>晚間抵達後入住老城區；只安排一碗熱河粉與早睡。</p></div></article>
@@ -178,7 +216,7 @@
           <article class="day"><div class="day-number">05</div><div><h3>慢逛與備行李</h3><p>文廟、火車街附近咖啡與最後採買；晚上不排太晚。</p></div></article>
           <p class="city">曼谷 · 8/06—8/12</p>
           <article class="day"><div class="day-number">06</div><div><h3>飛往曼谷</h3><p>中午抵達 BKK，下午入住河岸或 Ari 區；傍晚按摩與夜市。</p></div></article>
-          <article class="day"><div class="day-number">07</div><div><h3>舊城寺院</h3><p>大皇宮、臥佛寺、鄭王廟；用渡船串起行程，避開正午日曬。</p></div></article>
+          <article class="day"><div class="day-number">07</div><div><h3>舊城寺院</h3><p>大皇宮與臥佛寺；鄭王廟留給下一次，用渡船移動並避開正午日曬。</p></div></article>
           <article class="day"><div class="day-number">08</div><div><h3>市場與唐人街</h3><p>早上選安帕瓦或洽圖洽，晚上把胃留給耀華力路。</p></div></article>
           <article class="day"><div class="day-number">09</div><div><h3>曼谷留白日</h3><p>咖啡店、商場、泰式料理課或按摩；替雨天保留彈性。</p></div></article>
           <article class="day"><div class="day-number">10</div><div><h3>大城一日</h3><p>火車或包車往返大城古城；若不想移動，改逛 Talat Noi。</p></div></article>
@@ -193,6 +231,69 @@
           <article class="day"><div class="day-number">18</div><div><h3>火車回雅加達</h3><p>日惹至雅加達約 7–8 小時，建議住 CGK 附近，為隔日直飛留足餘裕。</p></div></article>
           <article class="day"><div class="day-number">19</div><div><h3>回到臺北</h3><p>12:15 自 CGK 起飛，18:55 抵達桃園；保留早上前往機場的時間。</p></div></article>
         </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="eyebrow">Eat nearby, not everywhere</p>
+      <h2>五座城市、五個必吃清單。</h2>
+      <p class="sub">不把五間店硬塞進同一天。每座城市選 5 個適合穿插在既定景點之間的地點；依所在區域安排，可避免為了一餐橫越整座城市。出發前請以 Google Maps 確認營業日與是否需要候位。</p>
+      <div class="food-grid">
+        <article class="food-card">
+          <h3>河內｜老城區為主</h3>
+          <p>配合還劍湖、老城與文廟日。</p>
+          <ol>
+            <li><strong>Phở Gia Truyền Bát Đàn</strong>｜牛肉河粉</li>
+            <li><strong>Bún Chả Hương Liên</strong>｜烤肉米線</li>
+            <li><strong>Bánh Mì 25</strong>｜法國麵包</li>
+            <li><strong>Chả Cá Thăng Long</strong>｜薑黃魚鍋</li>
+            <li><strong>Cà Phê Giảng</strong>｜蛋咖啡</li>
+          </ol>
+        </article>
+        <article class="food-card">
+          <h3>曼谷｜舊城＋耀華力</h3>
+          <p>寺院日吃舊城，唐人街日集中吃耀華力。</p>
+          <ol>
+            <li><strong>Thip Samai</strong>｜蛋包炒河粉</li>
+            <li><strong>Krua Apsorn</strong>｜泰式家常菜、蟹肉蛋</li>
+            <li><strong>Jay Fai</strong>｜蟹肉蛋捲（需早到或預約）</li>
+            <li><strong>Nai Ek Roll Noodles</strong>｜胡椒捲粉湯</li>
+            <li><strong>Lim Lao Ngow</strong>｜魚丸麵</li>
+          </ol>
+        </article>
+        <article class="food-card">
+          <h3>雅加達｜Menteng＋老城</h3>
+          <p>避開塞車：同區吃完再移動。</p>
+          <ol>
+            <li><strong>Nasi Goreng Kambing Kebon Sirih</strong>｜羊肉炒飯</li>
+            <li><strong>Gado-Gado Bonbin</strong>｜花生醬沙拉</li>
+            <li><strong>Bakmi Gang Kelinci</strong>｜印尼麵</li>
+            <li><strong>Kwetiau Sapi 78</strong>｜牛肉粿條</li>
+            <li><strong>Sate Khas Senayan</strong>｜沙嗲串燒</li>
+          </ol>
+        </article>
+        <article class="food-card">
+          <h3>萬隆｜Braga 周邊</h3>
+          <p>與抵達日、Braga 街散步同一天最順。</p>
+          <ol>
+            <li><strong>Batagor Kingsley</strong>｜炸魚丸豆腐</li>
+            <li><strong>Mie Rica Kejaksaan</strong>｜辣味雞肉麵</li>
+            <li><strong>Sate Hadori</strong>｜羊肉沙嗲</li>
+            <li><strong>Cuanki Serayu</strong>｜萬隆魚丸湯</li>
+            <li><strong>Warung Nasi Ibu Imas</strong>｜巽他家常菜</li>
+          </ol>
+        </article>
+        <article class="food-card">
+          <h3>日惹｜王宮＋Malioboro</h3>
+          <p>配合王宮與婆羅浮屠日的晚餐安排。</p>
+          <ol>
+            <li><strong>Gudeg Yu Djum</strong>｜日惹甜燉嫩菠蘿蜜</li>
+            <li><strong>Sate Klathak Pak Pong</strong>｜鹽烤羊肉串</li>
+            <li><strong>Bakmi Jawa Mbah Gito</strong>｜爪哇炒麵</li>
+            <li><strong>Oseng-Oseng Mercon Bu Narti</strong>｜辣炒牛肉</li>
+            <li><strong>Kopi Klotok</strong>｜鄉村早餐與咖啡</li>
+          </ol>
+        </article>
       </div>
     </section>
 
